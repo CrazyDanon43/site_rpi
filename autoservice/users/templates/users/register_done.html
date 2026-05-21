@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section section-white">
+    <div class="container">
+        <h1>Добро пожаловать!</h1>
+        <p>Вы успешно зарегистрировались. Теперь можете <a href="{% url 'users:login' %}">войти</a>.</p>
+    </div>
+</section>
+{% endblock %}

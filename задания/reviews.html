@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% load custom_tags %}
+
+{% block title %}{% get_company_name %} | Отзывы{% endblock %}
+
+{% block content %}
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Отзывы наших клиентов</h1>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="testimonials-grid">
+                {% if reviews %}
+                    {% for review in reviews %}
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="{{ review.avatar }}" alt="{{ review.author_name }}" class="testimonial-avatar">
+                                <div>
+                                    <h4 class="testimonial-name">{{ review.author_name }}</h4>
+                                    <div class="testimonial-stars">
+                                        {% render_stars review.rating filled_class='testimonial-star fill-current' empty_class='testimonial-star' %}
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"{{ review.text }}"</p>
+                            <p class="testimonial-date">{{ review.created_at|format_full_date }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="http://static.photos/people/200x200/1" alt="Иван Петров" class="testimonial-avatar">
+                            <div>
+                                <h4 class="testimonial-name">Иван Петров</h4>
+                                <div class="testimonial-stars">
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Отличный сервис! Починили коробку передач за один день, хотя в другом месте сказали, что нужно менять полностью. Спасибо за честность и профессионализм!"</p>
+                        <p class="testimonial-date">15 мая 2023</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="http://static.photos/people/200x200/2" alt="Елена Смирнова" class="testimonial-avatar">
+                            <div>
+                                <h4 class="testimonial-name">Елена Смирнова</h4>
+                                <div class="testimonial-stars">
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Впервые встретила такой внимательный подход. Объяснили все проблемы, показали на телефоне что и как будут делать. Теперь только к ним!"</p>
+                        <p class="testimonial-date">22 апреля 2023</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="http://static.photos/people/200x200/3" alt="Алексей Козлов" class="testimonial-avatar">
+                            <div>
+                                <h4 class="testimonial-name">Алексей Козлов</h4>
+                                <div class="testimonial-stars">
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                    <i data-feather="star" class="testimonial-star fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Отличный сервис, быстро устранили проблему с двигателем. Даже дали рекомендации по дальнейшему обслуживанию. Рекомендую!"</p>
+                        <p class="testimonial-date">10 марта 2023</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="review-form-container">
+                <h2 class="review-form-title">Оставить отзыв</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Ваше имя</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating" class="form-label">Оценка</label>
+                        <div class="rating-stars">
+                            <i data-feather="star" class="rating-star" data-rating="1"></i>
+                            <i data-feather="star" class="rating-star" data-rating="2"></i>
+                            <i data-feather="star" class="rating-star" data-rating="3"></i>
+                            <i data-feather="star" class="rating-star" data-rating="4"></i>
+                            <i data-feather="star" class="rating-star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" id="rating" name="rating" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="review" class="form-label">Ваш отзыв</label>
+                        <textarea id="review" name="review" rows="4" class="form-textarea" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Star rating functionality
+    const stars = document.querySelectorAll('.rating-star');
+    const ratingInput = document.getElementById('rating');
+    let currentRating = 5;
+
+    function updateStars(rating) {
+        currentRating = rating;
+        ratingInput.value = rating;
+        stars.forEach((star, index) => {
+            if (index < rating) {
+                star.classList.add('fill-current');
+            } else {
+                star.classList.remove('fill-current');
+            }
+        });
+    }
+
+    // Initialize with 5 stars
+    updateStars(5);
+
+    stars.forEach(star => {
+        star.addEventListener('click', (e) => {
+            const rating = parseInt(e.target.dataset.rating);
+            updateStars(rating);
+        });
+    });
+
+    // Review form handler
+    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const data = {
+            name: formData.get('name'),
+            rating: parseInt(formData.get('rating')),
+            review: formData.get('review')
+        };
+        
+        fetch('{% url "submit_review" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                this.reset();
+                updateStars(5);
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Произошла ошибка. Пожалуйста, попробуйте позже.');
+        });
+    });
+</script>
+{% endblock %}

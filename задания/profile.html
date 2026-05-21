@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load custom_tags %}
+
+{% block title %}{% get_company_name %} | Профиль{% endblock %}
+
+{% block content %}
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <img src="http://static.photos/people/200x200/1" class="profile-avatar" alt="Аватар">
+                        <div>
+                            <h1 class="profile-name">{{ user.first_name|default:user.username }}</h1>
+                            <p class="profile-meta">Клиент с {% if user.date_joined %}{{ user.date_joined.year }}{% else %}2020{% endif %} года</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div>
+                        <h2 class="profile-section-title">Мои автомобили</h2>
+                        <div class="cars-list">
+                            {% if cars %}
+                                {% for car in cars %}
+                                    <div class="car-item">
+                                        <i data-feather="car" class="car-icon"></i>
+                                        <div>
+                                            <h3 class="car-name">{{ car.brand }} {{ car.model }}</h3>
+                                            <p class="car-details">{{ car.year }}, {{ car.engine }}</p>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="car-item">
+                                    <i data-feather="car" class="car-icon"></i>
+                                    <div>
+                                        <h3 class="car-name">Toyota Camry</h3>
+                                        <p class="car-details">2020, 2.5 л</p>
+                                    </div>
+                                </div>
+                                <div class="car-item">
+                                    <i data-feather="car" class="car-icon"></i>
+                                    <div>
+                                        <h3 class="car-name">LADA Vesta</h3>
+                                        <p class="car-details">2018, 1.6 л</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="profile-section-title">История посещений</h2>
+                        <div class="space-y-4">
+                            {% if service_records %}
+                                {% for record in service_records %}
+                                    <div class="history-item">
+                                        <h3 class="history-title">{{ record.service.name }}</h3>
+                                        <p class="history-date">{{ record.service_date|format_date }}</p>
+                                        <p class="history-price">Стоимость: {{ record.price|format_price }}</p>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="history-item">
+                                    <h3 class="history-title">Замена масла</h3>
+                                    <p class="history-date">15.05.2023</p>
+                                    <p class="history-price">Стоимость: 4 500 ₽</p>
+                                </div>
+                                <div class="history-item">
+                                    <h3 class="history-title">Диагностика подвески</h3>
+                                    <p class="history-date">10.03.2023</p>
+                                    <p class="history-price">Стоимость: 3 200 ₽</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="upcoming-appointment">
+                        <h2 class="profile-section-title">Предстоящие записи</h2>
+                        {% if upcoming_appointments %}
+                            {% for appointment in upcoming_appointments %}
+                                <div class="appointment-header">
+                                    <i data-feather="calendar" class="appointment-icon"></i>
+                                    <div>
+                                        <h3 class="appointment-title">{{ appointment.service.name }}</h3>
+                                        <p class="appointment-date">{{ appointment.appointment_date|format_datetime }}</p>
+                                    </div>
+                                </div>
+                                <button class="cancel-btn" onclick="cancelAppointment({{ appointment.id }})">Отменить запись</button>
+                            {% endfor %}
+                        {% else %}
+                            <div class="appointment-header">
+                                <i data-feather="calendar" class="appointment-icon"></i>
+                                <div>
+                                    <h3 class="appointment-title">Техническое обслуживание</h3>
+                                    <p class="appointment-date">25.06.2023 в 10:00</p>
+                                </div>
+                            </div>
+                            <button class="cancel-btn">Отменить запись</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function cancelAppointment(appointmentId) {
+        if (confirm('Вы уверены, что хотите отменить запись?')) {
+            const formData = new FormData();
+            formData.append('appointment_id', appointmentId);
+            
+            fetch('{% url "cancel_appointment" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Произошла ошибка. Пожалуйста, попробуйте позже.');
+            });
+        }
+    }
+
+    // Cancel button handler for demo
+    document.querySelector('.cancel-btn')?.addEventListener('click', function() {
+        if (this.textContent === 'Отменить запись') {
+            cancelAppointment(1); // Demo appointment ID
+        }
+    });
+</script>
+{% endblock %}

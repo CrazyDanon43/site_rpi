@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Отзывы клиентов{% endblock %}
+
+{% block content %}
+<section class="reviews-section">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Отзывы наших клиентов</h1>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="testimonials-grid">
+            {% for review in reviews %}
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">👤</div>
+                        <div>
+                            <div class="testimonial-name">{{ review.name }}</div>
+                            <div class="testimonial-stars">
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">{{ review.text }}</p>
+                    <div class="testimonial-date">{{ review.date }}</div>
+                </div>
+            {% empty %}
+                <p>Пока нет отзывов. Будьте первым!</p>
+            {% endfor %}
+        </div>
+
+        <!-- Форма добавления отзыва -->
+        <div class="review-form-container">
+            <h2 class="review-form-title">Оставить отзыв</h2>
+            <form method="post" action="{% url 'reviews' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Ваше имя</label>
+                    <input type="text" name="name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Оценка</label>
+                    <div class="rating-stars">
+                        <span class="rating-star" data-value="1">★</span>
+                        <span class="rating-star" data-value="2">★</span>
+                        <span class="rating-star" data-value="3">★</span>
+                        <span class="rating-star" data-value="4">★</span>
+                        <span class="rating-star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" name="rating" id="rating-value" value="5">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ваш отзыв</label>
+                    <textarea name="text" class="form-textarea" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Простой скрипт для выбора звёзд рейтинга
+    const stars = document.querySelectorAll('.rating-star');
+    const ratingInput = document.getElementById('rating-value');
+    stars.forEach(star => {
+        star.addEventListener('click', function() {
+            const value = this.getAttribute('data-value');
+            ratingInput.value = value;
+            stars.forEach(s => s.style.color = '#cbd5e1');
+            for(let i = 0; i < value; i++) {
+                stars[i].style.color = '#fbbf24';
+            }
+        });
+    });
+</script>
+{% endblock %}

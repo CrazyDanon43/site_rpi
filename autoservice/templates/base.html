@@ -1,0 +1,73 @@
+{% load static %}
+{% load autoserv_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ title|default:"AutoHub" }}{% endblock %}</title>
+    <link type="text/css" href="{% static 'autoserv/css/style.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-primary">Auto</span>Hub
+            </a>
+            <nav class="nav">
+                <a href="{% url 'home' %}" class="nav-link">Главная</a>
+                <a href="{% url 'about' %}" class="nav-link">О нас</a>
+                <a href="{% url 'services_list' %}" class="nav-link">Услуги</a>
+                <a href="{% url 'reviews' %}" class="nav-link">Отзывы</a>
+                <a href="{% url 'contact' %}" class="nav-link">Контакты</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'users:profile' %}" class="profile-btn">{{ user.username }}</a>
+                    <a href="{% url 'users:logout' %}" class="nav-link">Выйти</a>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="nav-link">Войти</a>
+                    <a href="{% url 'users:register' %}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-inner">
+            <div class="sidebar-heading">Навигация</div>
+            {% show_categories cat_selected %}
+            {% show_all_tags %}
+        </div>
+    </aside>
+
+        <main class="content-area">
+          {% block content %}
+          {% endblock %}
+        </main>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-section">
+                <h3 class="footer-title">AutoService</h3>
+                <p>Профессиональный ремонт и обслуживание автомобилей с 2013 года.</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Часы работы</h3>
+                <div class="footer-schedule">
+                    <span>Пн–Пт: 9:00–20:00</span>
+                    <span>Сб: 10:00–17:00</span>
+                    <span>Вс: выходной</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Контакты</h3>
+                <a href="tel:+71234567890" class="phone-link">+7 (123) 456-78-90</a>
+                <p class="phone-note">Звонок бесплатный</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

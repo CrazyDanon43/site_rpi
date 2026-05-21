@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Автосервис | Главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">Волшебство для вашего автомобиля</h1>
+            <p class="hero-subtitle">Профессиональный ремонт и обслуживание с гарантией качества</p>
+            <p class="hero-quote">"Мы не алкоголики, мы — антикоррозийные специалисты."</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Записаться</a>
+                <a href="{% url 'services_list' %}" class="btn btn-outline">Наши услуги</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{% static 'autoserv/images/hero-car.jpg' %}" alt="Автомобиль" class="hero-img">
+            <div class="guarantee-badge">
+                <div class="badge-content">
+                    <div class="badge-icon">✅</div>
+                    <div>
+                        <div class="badge-text">12 месяцев</div>
+                        <div class="badge-subtext">гарантии</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-white">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">О нас</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="{% static 'autoserv/images/garage.jpg' %}" alt="Мастерская" class="about-img">
+                <div class="experience-badge">
+                    <div class="experience-number">12 лет</div>
+                    <div class="experience-text">безупречной работы</div>
+                </div>
+            </div>
+            <div class="about-text">
+                <p class="about-description">Мы начали как небольшая мастерская в 2013 году. Теперь нас 12 человек и мы работаем только с лучшими специалистами. Наш секрет — в сочетании опыта и искренней любви к автомобилям.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">🔧</div>
+                        <div><div class="stat-number">15 000+</div><div class="stat-label">Довольных клиентов</div></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⚙️</div>
+                        <div><div class="stat-number">12 мес</div><div class="stat-label">Гарантии</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Остальные секции (преимущества, отзывы, форма) остаются как в вашем index1.html -->
+<section class="section section-gray">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3 class="benefit-title">Экономия времени</h3>
+                <p class="benefit-description">90% ремонтов выполняем за 1 день</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3 class="benefit-title">Честные цены</h3>
+                <p class="benefit-description">Фиксированная стоимость без скрытых платежей</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✓</div>
+                <h3 class="benefit-title">Гарантия качества</h3>
+                <p class="benefit-description">12 месяцев гарантии на все работы</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section section-violet">
+    <div class="container">
+        <h2 class="contact-title">Оставьте заявку</h2>
+        <p class="contact-subtitle">Заполните форму и мы свяжемся с вами в течение 30 минут</p>
+        <div class="contact-form-container">
+            <form class="contact-form">
+                <div class="form-group">
+                    <label class="form-label">Ваше имя</label>
+                    <input type="text" class="form-input" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Телефон</label>
+                    <input type="tel" class="form-input" placeholder="+7 (___) ___-____" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Марка автомобиля</label>
+                    <input type="text" class="form-input" placeholder="Toyota Camry">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Опишите проблему</label>
+                    <textarea class="form-textarea" rows="3" placeholder="Что случилось с вашим автомобилем?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
